@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ROVY ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- شاشة الترحيب -->
+  <div id="welcome-screen" class="welcome-overlay">
+    <div class="welcome-card">
+      <span class="badge en">A Special Gift For You</span>
+      <h1 class="en">Happy Birthday, MY EVERY THING ✨</h1>
+      <p>عملتلك المكان الصغير ده عشان يجمع شوية من أحلى ذكرياتنا.. سمي الله كده وابدأي واحده واحده😂؟</p>
+      <button id="open-gift-btn" class="primary-btn">دوسي يا مزه 🎁</button>
+    </div>
+  </div>
+
+  <!-- زر موسيقى اختياري -->
+  <button id="music-toggle" class="floating-music-btn" title="تشغيل/إيقاف الموسيقى">
+    🎵 <span id="music-status">Play Music</span>
+  </button>
+  <!-- حطي ملف الأغنية مثلاً جوه videos باسم song.mp3 أو عدّلي المسار حسب مكان الملف -->
+  <audio id="bg-music" loop preload="auto" src="audio/song.mp3"></audio>
+
+  <!-- الهيرو -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="subtitle en">To My Best Friend & Soul Sister</p>
+      <h1>كل سنة وإنتي طيبة يا <span class="en highlight">ROVY</span> 🤍</h1>
+      <p class="hero-desc">
+        النهاردة مش يوم عادي، ده اليوم اللي جيتي فيه الدنيا وخليتي حياتي أحلى وأخف بوجودك ويارب نفضل مع بعض دايما وتفضلي مكمله حياتي كده على طو يا روح قلبي. بحبكك
+      </p>
+      <a href="#friendship-counter" class="scroll-down en">Scroll Down ↓</a>
+    </div>
+  </header>
+
+  <!-- قسم عداد الصداقة -->
+  <section id="friendship-counter" class="section soft-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag en">Friendship Counter</span>
+        <h2>بقالنا مع بعض.. 🤍</h2>
+        <p id="friendship-start-label">من أول يوم عرفتك فيه وإحنا مكملين سوا</p>
+      </div>
+
+      <div class="counter-grid">
+        <div class="counter-box">
+          <span id="years-count" class="counter-num en">0</span>
+          <span class="counter-label">سنين</span>
+        </div>
+        <div class="counter-box">
+          <span id="months-count" class="counter-num en">0</span>
+          <span class="counter-label">شهور</span>
+        </div>
+        <div class="counter-box">
+          <span id="days-count" class="counter-num en">0</span>
+          <span class="counter-label">أيام</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الذكريات (37 صورة وفيديو) -->
+  <section id="memories" class="section container">
+    <div class="section-header">
+      <span class="tag en">Our Memories</span>
+      <h2>كل دول لحظات وذكرى مستحيل تتنسي ✨</h2>
+      <p>تقدري تقلبي بين الصور والفيديوهات، وتضغطي على أي صورة عشان تشوفيها كاملة يا روحي🤍.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">الكل </button>
+      <button class="filter-btn" data-filter="photo">الصور 📸</button>
+      <button class="filter-btn" data-filter="video">الفيديوهات 🎥</button>
+    </div>
+
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </section>
+
+  <!-- كروت رسائل تفاعلية -->
+  <section id="letters" class="section soft-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag en">Open When...</span>
+        <h2>رسايل صغيرة ليكي.. افتحي كل كارت في الوقت اللي تحسي انك محتاجاني فيه وانت عارفه كده كده هبقى جنبك 💌</h2>
+        <p>اضغطي على أي كارت عشان تقرأي اللي جواه</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="envelope-card" onclick="toggleCard(this)">
+          <div class="card-front">
+            <span class="icon">✨</span>
+            <h3>لما تحسي إن يومك طويل</h3>
+            <span class="tap-hint en">Tap to open</span>
+          </div>
+          <div class="card-back">
+            <p>افتكري دايماً إنك قد أي حاجة، وإن مهما اليوم كان تقيل هيعدي، وأنا دايماً في ضهرك في أي وقت تكلميني فيه ممكن مردش علطول اه😂 بس هبقى موجوده وقت الصعب ووقت ما تحتاجيني بجد🤍.</p>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="toggleCard(this)">
+          <div class="card-front">
+            <span class="icon">😂</span>
+            <h3>لما تفتكري ضحكنا الهستيري</h3>
+            <span class="tap-hint en">Tap to open</span>
+          </div>
+          <div class="card-back">
+            <p>محدش في الدنيا بيفهمني من نظرة واحدة زيك، ولا حد بيضحكني زيك كفايه صوت ضحكنا اللي بنتهزأ عليه دايما.. ولا حد بيضحكني من قلبي زي ما بتعملي. ربنا يديم لمتنا وضحكنا.</p>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="toggleCard(this)">
+          <div class="card-front">
+            <span class="icon">🤍</span>
+            <h3>لما تحتاجي تعرفي غلاوتك</h3>
+            <span class="tap-hint en">Tap to open</span>
+          </div>
+          <div class="card-back">
+            <p>إنتي مش مجرد صاحبتي، إنتي أختي وعيلتي اللي اخترتها بنفسي. وجودك في حياتي نعمة بشكر ربنا عليها كل يوم ربنا يديمك في حياتي يا روح قلبي .</p>
+          </div>
+        </div>
+
+        <div class="envelope-card" onclick="toggleCard(this)">
+          <div class="card-front">
+            <span class="icon">🎂</span>
+            <h3>أمنيتي ليكي في السنه الجديدة</h3>
+            <span class="tap-hint en">Tap to open</span>
+          </div>
+          <div class="card-back">
+            <p>بتمنالك سنة مليانة راحة بال، ونجاح يحققلك كل اللي بتحلمي بيه، وأيام حلوة شبه قلبك النضيف وتبعدي عن اى حد بيضايقك وانت عارفه انا قصدي مين كويس😂.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- حاجات مشتركة بينكم -->
+  <section id="our-things" class="section container">
+    <div class="section-header">
+      <span class="tag en">Our Vibe</span>
+      <h2>تفاصيل وحاجات بتفكرني بيكي ☕</h2>
+    </div>
+
+    <div class="vibe-grid">
+      <div class="vibe-item">
+        <div class="vibe-emoji">💬</div>
+        <h4>الكلام اللي مبيخلصش</h4>
+        <p>لو قعدنا نتكلم طول اليوم برضه بلاقي مواضيع نتكلم فيها ونحكيها كفايه مصايبنا 😂.</p>
+      </div>
+      <div class="vibe-item">
+        <div class="vibe-emoji">📸</div>
+        <h4>ألف صورة عشان نختار واحدة</h4>
+        <p>والصور العشوائية اللي بتطلع غصب عننا هي أكتر صور بنحبها ونختارها في الآخر برضه ❤️.</p>
+      </div>
+      <div class="vibe-item">
+        <div class="vibe-emoji">🫶</div>
+        <h4>الأمان والراحة</h4>
+        <p>المكان الوحيد اللي بتكوني فيه على طبيعتك 100% من غير أي حسابات وده غصب عنك كده كده🙄❤️.</p>
+      </div>
+      <div class="vibe-item">
+        <div class="vibe-emoji">🌟</div>
+        <h4 class="en">Forever & Always</h4>
+        <p>مهما كبرنا أو انشغلنا، هتفضلي دايماً الـ Best Friend انت والبت شوشو عشان متتقمصش😂🤍  .</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الرسالة الختامية -->
+  <footer class="final-letter">
+    <div class="letter-box">
+      <span class="tag en">Final Note</span>
+      <h2>كلمة أخيرة..</h2>
+      <p>
+     مش محتاجه اقول انك اول واحده بقولها على اى حاجه وكل حاجه حرفيا .. كل سنة وإنتي طيبة وبخير وسعادة. حبيت أعملك الحاجة البسيطة دي عشان تفضل ذكرى بيننا ترجعيلها في أي وقت وتحسي قد إيه إنتي غالية عندي. عقبال سنين كتير جاية وإحنا سوا وبنحقق كل أحلامنا سوا يا روح قلبي🤍.
+      </p>
+      <p class="signature">بحبك أوي،<br><span class="en">Your Best Friend Forever 🤍</span></p>
+    </div>
+  </footer>
+
+  <!-- نافذة تكبير الصور مع أزرار Next / Prev -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="close-lightbox" onclick="closeLightboxBtn()">&times;</span>
+    <button id="prev-photo" class="lightbox-nav prev" onclick="navigatePhoto(-1, event)" title="الصورة السابقة">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Memory" />
+    <button id="next-photo" class="lightbox-nav next" onclick="navigatePhoto(1, event)" title="الصورة التالية">&#10095;</button>
+    <p id="lightbox-caption"></p>
+    <span id="lightbox-counter" class="lightbox-counter en"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
